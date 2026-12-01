@@ -96,9 +96,9 @@ function atualizarTela() {
   elSaldo.textContent = 'R$ ' + saldo.toFixed(2).replace('.', ',');
 
   if (saldo < 0) {
-    elSaldo.style.color = '#f87171';
+    elSaldo.style.color = '#dc2626';
   } else {
-    elSaldo.style.color = '#ffffff';
+    elSaldo.style.color = '#111111';
   }
 }
 

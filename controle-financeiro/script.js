@@ -15,14 +15,14 @@ var elSaldo = document.getElementById('valor-saldo');
 var transacoes = [];
 
 function carregarDados() {
-  var dados = localStorage.getItem('meubolso_dados');
+  var dados = localStorage.getItem('nilsonbank_dados');
   if (dados != null) {
     transacoes = JSON.parse(dados);
   }
 }
 
 function salvarDados() {
-  localStorage.setItem('meubolso_dados', JSON.stringify(transacoes));
+  localStorage.setItem('nilsonbank_dados', JSON.stringify(transacoes));
 }
 
 function pegarDataHoje() {

@@ -10,7 +10,7 @@ body {
   background-size: cover;
   background-position: center top;
   background-attachment: fixed;
-  color: #18181b;
+  color: rgb(24, 24, 27);
   padding-bottom: 40px;
 }
 
@@ -21,7 +21,7 @@ body {
 }
 
 .topo {
-  color: #ffffff;
+  color: rgb(255, 255, 255);
   padding: 35px 0 25px;
 }
 
@@ -31,7 +31,7 @@ body {
 
 .topo p {
   font-size: 14px;
-  color: #e9d5ff;
+  color: rgb(233, 213, 255);
   margin-top: 4px;
 }
 
@@ -55,7 +55,7 @@ body {
 }
 
 .card {
-  background-color: #ffffff;
+  background-color: rgb(255, 255, 255);
   padding: 18px;
   border-radius: 8px;
   display: flex;
@@ -65,7 +65,7 @@ body {
 
 .card span {
   font-size: 13px;
-  color: #71717a;
+  color: rgb(113, 113, 122);
 }
 
 .card strong {
@@ -73,25 +73,25 @@ body {
 }
 
 .card-saldo {
-  background-color: #18181b;
-  color: #ffffff;
+  background-color: rgb(24, 24, 27);
+  color: rgb(255, 255, 255);
 }
 
 .card-saldo span {
-  color: #a1a1aa;
+  color: rgb(161, 161, 170);
 }
 
 .texto-verde {
-  color: #059669;
+  color: rgb(5, 150, 105);
 }
 
 .texto-vermelho {
-  color: #e11d48;
+  color: rgb(225, 29, 72);
 }
 
 .formulario-box,
 .historico-box {
-  background-color: #ffffff;
+  background-color: rgb(255, 255, 255);
   padding: 20px;
   border-radius: 8px;
   margin-bottom: 20px;
@@ -118,29 +118,29 @@ body {
 
 .campo label {
   font-size: 13px;
-  color: #52525b;
+  color: rgb(82, 82, 91);
 }
 
 .campo input,
 .campo select,
 #filtro-tipo {
   padding: 10px;
-  border: 1px solid #d4d4d8;
+  border: 1px solid rgb(212, 212, 216);
   border-radius: 6px;
   font-size: 14px;
-  background-color: #ffffff;
+  background-color: rgb(255, 255, 255);
 }
 
 .campo input:focus,
 .campo select:focus,
 #filtro-tipo:focus {
   outline: none;
-  border-color: #820ad1;
+  border-color: rgb(130, 10, 209);
 }
 
 .btn-adicionar {
-  background-color: #820ad1;
-  color: #ffffff;
+  background-color: rgb(130, 10, 209);
+  color: rgb(255, 255, 255);
   border: none;
   padding: 11px 20px;
   border-radius: 6px;
@@ -150,11 +150,11 @@ body {
 }
 
 .btn-adicionar:hover {
-  background-color: #6d08b0;
+  background-color: rgb(109, 8, 176);
 }
 
 .erro {
-  color: #e11d48;
+  color: rgb(225, 29, 72);
   font-size: 13px;
   margin-top: 8px;
 }
@@ -182,12 +182,12 @@ table {
 
 th, td {
   padding: 12px 10px;
-  border-bottom: 1px solid #e4e4e7;
+  border-bottom: 1px solid rgb(228, 228, 231);
   font-size: 14px;
 }
 
 th {
-  color: #71717a;
+  color: rgb(113, 113, 122);
 }
 
 .tag {
@@ -198,18 +198,18 @@ th {
 }
 
 .tag-entrada {
-  background-color: #ecfdf5;
-  color: #059669;
+  background-color: rgb(236, 253, 245);
+  color: rgb(5, 150, 105);
 }
 
 .tag-saida {
-  background-color: #fff1f2;
-  color: #e11d48;
+  background-color: rgb(255, 241, 242);
+  color: rgb(225, 29, 72);
 }
 
 .btn-excluir {
-  background-color: #f4f4f5;
-  color: #52525b;
+  background-color: rgb(244, 244, 245);
+  color: rgb(82, 82, 91);
   border: none;
   padding: 6px 10px;
   border-radius: 4px;
@@ -218,13 +218,13 @@ th {
 }
 
 .btn-excluir:hover {
-  background-color: #ffe4e6;
-  color: #e11d48;
+  background-color: rgb(255, 228, 230);
+  color: rgb(225, 29, 72);
 }
 
 .aviso-vazio {
   text-align: center;
-  color: #71717a;
+  color: rgb(113, 113, 122);
   padding: 20px 0 5px;
   font-size: 14px;
 }

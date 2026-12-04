@@ -14,17 +14,6 @@ var elSaldo = document.getElementById('valor-saldo');
 
 var transacoes = [];
 
-function carregarDados() {
-  var dados = localStorage.getItem('nilsonbank_dados');
-  if (dados != null) {
-    transacoes = JSON.parse(dados);
-  }
-}
-
-function salvarDados() {
-  localStorage.setItem('nilsonbank_dados', JSON.stringify(transacoes));
-}
-
 function pegarDataHoje() {
   var hoje = new Date();
   var dia = hoje.getDate();
@@ -46,7 +35,7 @@ function atualizarTela() {
   var totalSaidas = 0;
   var filtro = filtroTipo.value;
   var htmlTabela = '';
-  var contador = 0;
+  var quantidadeMostrada = 0;
 
   for (var i = 0; i < transacoes.length; i++) {
     var item = transacoes[i];
@@ -58,23 +47,21 @@ function atualizarTela() {
     }
 
     if (filtro == 'todos' || item.tipo == filtro) {
-      contador = contador + 1;
+      quantidadeMostrada = quantidadeMostrada + 1;
 
-      var classe = 'tag-saida';
-      var textoTipo = 'Saída';
+      var classeTag = 'tag-saida';
+      var nomeTipo = 'Saída';
 
       if (item.tipo == 'entrada') {
-        classe = 'tag-entrada';
-        textoTipo = 'Entrada';
+        classeTag = 'tag-entrada';
+        nomeTipo = 'Entrada';
       }
-
-      var valorFormatado = 'R$ ' + item.valor.toFixed(2).replace('.', ',');
 
       htmlTabela = htmlTabela +
         '<tr>' +
           '<td>' + item.descricao + '</td>' +
-          '<td>' + valorFormatado + '</td>' +
-          '<td><span class="tag ' + classe + '">' + textoTipo + '</span></td>' +
+          '<td>R$ ' + item.valor + '</td>' +
+          '<td><span class="tag ' + classeTag + '">' + nomeTipo + '</span></td>' +
           '<td>' + item.data + '</td>' +
           '<td><button class="btn-excluir" onclick="excluirItem(' + i + ')">Excluir</button></td>' +
         '</tr>';
@@ -83,7 +70,7 @@ function atualizarTela() {
 
   listaTransacoes.innerHTML = htmlTabela;
 
-  if (contador == 0) {
+  if (quantidadeMostrada == 0) {
     avisoVazio.style.display = 'block';
   } else {
     avisoVazio.style.display = 'none';
@@ -91,32 +78,32 @@ function atualizarTela() {
 
   var saldo = totalEntradas - totalSaidas;
 
-  elEntradas.textContent = 'R$ ' + totalEntradas.toFixed(2).replace('.', ',');
-  elSaidas.textContent = 'R$ ' + totalSaidas.toFixed(2).replace('.', ',');
-  elSaldo.textContent = 'R$ ' + saldo.toFixed(2).replace('.', ',');
+  elEntradas.innerHTML = 'R$ ' + totalEntradas;
+  elSaidas.innerHTML = 'R$ ' + totalSaidas;
+  elSaldo.innerHTML = 'R$ ' + saldo;
 
   if (saldo < 0) {
-    elSaldo.style.color = '#dc2626';
+    elSaldo.style.color = '#f87171';
   } else {
-    elSaldo.style.color = '#111111';
+    elSaldo.style.color = '#ffffff';
   }
 }
 
 function adicionarItem(evento) {
   evento.preventDefault();
-  msgErro.textContent = '';
+  msgErro.innerHTML = '';
 
-  var descricao = inputDescricao.value.trim();
-  var valor = parseFloat(inputValor.value);
+  var descricao = inputDescricao.value;
+  var valor = Number(inputValor.value);
   var tipo = selectTipo.value;
 
   if (descricao == '') {
-    msgErro.textContent = 'Preencha a descrição da movimentação.';
+    msgErro.innerHTML = 'Preencha a descrição da movimentação.';
     return;
   }
 
-  if (isNaN(valor) || valor <= 0) {
-    msgErro.textContent = 'Informe um valor maior que zero.';
+  if (valor <= 0) {
+    msgErro.innerHTML = 'Informe um valor maior que zero.';
     return;
   }
 
@@ -128,20 +115,24 @@ function adicionarItem(evento) {
   };
 
   transacoes.push(novoItem);
-  salvarDados();
   atualizarTela();
-
   form.reset();
 }
 
-function excluirItem(posicao) {
-  transacoes.splice(posicao, 1);
-  salvarDados();
+function excluirItem(posicaoParaExcluir) {
+  var novaLista = [];
+
+  for (var i = 0; i < transacoes.length; i++) {
+    if (i != posicaoParaExcluir) {
+      novaLista.push(transacoes[i]);
+    }
+  }
+
+  transacoes = novaLista;
   atualizarTela();
 }
 
-form.addEventListener('submit', adicionarItem);
-filtroTipo.addEventListener('change', atualizarTela);
+form.onsubmit = adicionarItem;
+filtroTipo.onchange = atualizarTela;
 
-carregarDados();
 atualizarTela();

@@ -2,24 +2,23 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nilson Bank</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="topo">
+  <div class="topo">
     <div class="container">
       <div class="logo">
-        <img src="../img/Nubank_logo_2021.svg.webp" alt="Logo MeuBolso" class="logo-img">
+        <img src="../img/Nubank_logo_2021.svg.webp" alt="Logo" class="logo-img">
         <h1>Nilson Bank</h1>
       </div>
       <p>Organize suas entradas e saídas sem complicação - Valdenison</p>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <section class="resumo">
+  <div class="container">
+    <div class="resumo">
       <div class="card">
         <span>Entradas</span>
         <strong id="valor-entradas" class="texto-verde">R$ 0,00</strong>
@@ -32,23 +31,23 @@
         <span>Saldo Atual</span>
         <strong id="valor-saldo">R$ 0,00</strong>
       </div>
-    </section>
+    </div>
 
-    <section class="formulario-box">
+    <div class="formulario-box">
       <h2>Nova Movimentação</h2>
       <form id="form-transacao">
         <div class="campo">
-          <label for="descricao">Descrição</label>
-          <input type="text" id="descricao" placeholder="Ex: Salário, Mercado, Conta de Luz...">
+          <label>Descrição</label>
+          <input type="text" id="descricao" placeholder="Ex: Salário, Mercado...">
         </div>
 
         <div class="campo">
-          <label for="valor">Valor (R$)</label>
+          <label>Valor (R$)</label>
           <input type="number" id="valor" step="0.01" placeholder="0,00">
         </div>
 
         <div class="campo">
-          <label for="tipo">Tipo</label>
+          <label>Tipo</label>
           <select id="tipo">
             <option value="entrada">Entrada (+)</option>
             <option value="saida">Saída (-)</option>
@@ -58,9 +57,9 @@
         <button type="submit" class="btn-adicionar">Adicionar</button>
       </form>
       <p id="mensagem-erro" class="erro"></p>
-    </section>
+    </div>
 
-    <section class="historico-box">
+    <div class="historico-box">
       <div class="historico-header">
         <h2>Histórico</h2>
         <select id="filtro-tipo">
@@ -85,8 +84,8 @@
         </table>
       </div>
       <p id="aviso-vazio" class="aviso-vazio">Nenhuma movimentação registrada ainda.</p>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

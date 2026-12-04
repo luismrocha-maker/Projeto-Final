@@ -2,12 +2,12 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
-  background-color: #f5f5f5;
-  color: #111111;
+  font-family: system-ui, sans-serif;
+  background-color: #f4f4f6;
+  color: #18181b;
   padding-bottom: 40px;
 }
 
@@ -16,95 +16,92 @@ body {
   margin: 0 auto;
   padding: 0 20px;
 }
+
 .topo {
-  background-color: #ffffff;
-  color: #111111;
-  padding: 28px 0 65px;
-  margin-bottom: -42px;
-  border-bottom: 3px solid #820ad1;
+  background-color: #820ad1;
+  color: #ffffff;
+  padding: 30px 0 70px;
+  margin-bottom: -40px;
 }
 
 .topo h1 {
-  font-size: 1.7rem;
-  color: #820ad1;
+  font-size: 24px;
 }
 
 .topo p {
-  color: #555555;
-  font-size: 0.95rem;
+  font-size: 14px;
+  color: #f3e8ff;
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .logo-img {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
+  width: 30px;
+  height: 30px;
 }
-
 
 .resumo {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 24px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
 .card {
   background-color: #ffffff;
   padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  border: 1px solid #e4e4e7;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 .card span {
-  font-size: 0.85rem;
-  color: #666666;
+  font-size: 13px;
+  color: #71717a;
 }
 
 .card strong {
-  font-size: 1.45rem;
+  font-size: 22px;
 }
 
 .card-saldo {
-  background-color: #ffffff;
-  border-left: 5px solid #820ad1;
+  background-color: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
 }
 
 .card-saldo span {
-  color: #666666;
+  color: #a1a1aa;
 }
 
 .texto-verde {
-  color: #15803d;
+  color: #059669;
 }
 
 .texto-vermelho {
-  color: #dc2626;
+  color: #e11d48;
 }
 
 .formulario-box,
 .historico-box {
   background-color: #ffffff;
-  padding: 24px;
-  border-radius: 12px;
-  border: 1px solid #e5e5e5;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e4e4e7;
   margin-bottom: 20px;
 }
 
 .formulario-box h2,
 .historico-box h2 {
-  font-size: 1.1rem;
-  margin-bottom: 16px;
-  color: #111111;
+  font-size: 18px;
+  margin-bottom: 15px;
 }
 
 #form-transacao {
@@ -117,57 +114,57 @@ body {
 .campo {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .campo label {
-  font-size: 0.85rem;
-  color: #444444;
+  font-size: 14px;
+  color: #3f3f46;
 }
 
 .campo input,
 .campo select,
 #filtro-tipo {
-  padding: 12px;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  background-color: #fafafa;
+  padding: 10px;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff;
 }
 
 .campo input:focus,
-.campo select:focus {
+.campo select:focus,
+#filtro-tipo:focus {
   outline: none;
   border-color: #820ad1;
-  background-color: #ffffff;
 }
 
 .btn-adicionar {
   background-color: #820ad1;
   color: #ffffff;
   border: none;
-  padding: 13px 22px;
-  border-radius: 25px;
+  padding: 11px 20px;
+  border-radius: 6px;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
 }
 
 .btn-adicionar:hover {
-  background-color: #6b07ad;
+  background-color: #6d08b0;
 }
 
 .erro {
-  color: #dc2626;
-  font-size: 0.85rem;
-  margin-top: 10px;
-  min-height: 18px;
+  color: #e11d48;
+  font-size: 14px;
+  margin-top: 8px;
 }
 
 .historico-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 15px;
 }
 
 .historico-header h2 {
@@ -185,53 +182,52 @@ table {
 }
 
 th, td {
-  padding: 14px 10px;
-  border-bottom: 1px solid #eeeeee;
-  font-size: 0.95rem;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e4e4e7;
+  font-size: 14px;
 }
 
 th {
-  color: #777777;
-  font-size: 0.85rem;
+  color: #71717a;
 }
 
 .tag {
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
   font-weight: bold;
 }
 
 .tag-entrada {
-  background-color: #e8f5e9;
-  color: #15803d;
+  background-color: #ecfdf5;
+  color: #059669;
 }
 
 .tag-saida {
-  background-color: #ffebee;
-  color: #c62828;
+  background-color: #fff1f2;
+  color: #e11d48;
 }
 
 .btn-excluir {
-  background-color: #f5f5f5;
-  color: #333333;
+  background-color: #f4f4f5;
+  color: #52525b;
   border: none;
-  padding: 6px 12px;
-  border-radius: 15px;
+  padding: 6px 10px;
+  border-radius: 4px;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 
 .btn-excluir:hover {
-  background-color: #fee2e2;
-  color: #dc2626;
+  background-color: #ffe4e6;
+  color: #e11d48;
 }
 
 .aviso-vazio {
   text-align: center;
-  color: #777777;
+  color: #71717a;
   padding: 20px 0 5px;
-  font-size: 0.95rem;
+  font-size: 14px;
 }
 
 @media (max-width: 768px) {
